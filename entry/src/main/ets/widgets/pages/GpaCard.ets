@@ -1,0 +1,14 @@
+@Entry
+@Component
+struct GpaCard {
+  @LocalStorageProp('value') value: string = '打开翱翔助手同步';
+  build() {
+    FormLink({ action: 'router', abilityName: 'EntryAbility', params: { destination: 'grades' } }) {
+      Column({ space: 8 }) {
+        Text('GPA').fontSize(18).fontWeight(FontWeight.Bold)
+        Text(this.value).fontSize(14).fontColor('#59616E').maxLines(3)
+      }.alignItems(HorizontalAlign.Start).justifyContent(FlexAlign.Center).padding(18)
+        .width('100%').height('100%').backgroundColor('#F5F7FF').borderRadius(20)
+    }
+  }
+}

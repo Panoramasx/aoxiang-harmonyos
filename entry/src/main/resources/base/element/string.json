@@ -1,0 +1,27 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "西北工业大学学生课表、成绩与电费助手"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "翱翔助手主页面"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "翱翔助手"
+    }
+    ,
+    { "name": "form_course", "value": "今日课程" },
+    { "name": "form_course_desc", "value": "显示今日课程并直达课表" },
+    { "name": "form_gpa", "value": "GPA" },
+    { "name": "form_gpa_desc", "value": "显示 GPA 并直达成绩" },
+    { "name": "form_electricity", "value": "电费" },
+    { "name": "form_electricity_desc", "value": "显示电费余额" },
+    { "name": "form_gpa_electricity", "value": "GPA 与电费" },
+    { "name": "form_gpa_electricity_desc", "value": "同时显示 GPA 与电费" },
+    { "name": "form_overview", "value": "首页概览" },
+    { "name": "form_overview_desc", "value": "翱翔助手首页数据概览" }
+  ]
+}

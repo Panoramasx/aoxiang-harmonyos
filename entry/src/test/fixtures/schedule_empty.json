@@ -1,0 +1,9 @@
+{
+  "semester": {
+    "id": "semester-demo",
+    "name": "脱敏学期",
+    "startDate": "2026-08-24",
+    "endDate": "2027-01-10"
+  },
+  "printData": { "studentTableVm": { "activities": [] } }
+}

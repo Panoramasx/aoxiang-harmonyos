@@ -3,18 +3,10 @@ import { huks } from '@kit.UniversalKeystoreKit';
 import { util } from '@kit.ArkTS';
 import { AppConstants } from '../common/AppConstants';
 import { AppPreferences } from '../data/AppPreferences';
+import { CampusCredentials } from '../domain/Models';
+import { CredentialStore } from '../domain/Contracts';
 
-export class CampusCredentials {
-  username: string;
-  password: string;
-
-  constructor(username: string, password: string) {
-    this.username = username;
-    this.password = password;
-  }
-}
-
-export class CredentialVault {
+export class CredentialVault implements CredentialStore {
   private preferences: AppPreferences;
 
   constructor(preferences: AppPreferences) {
@@ -30,7 +22,6 @@ export class CredentialVault {
     const base64 = new util.Base64Helper();
     await this.preferences.setString('credentials_payload',
       base64.encodeToStringSync(nonce) + ':' + base64.encodeToStringSync(cipher));
-    await this.preferences.setBoolean('credentials_verified', true);
     await this.preferences.setNumber('credential_failure_count', 0);
   }
 

@@ -1,7 +1,7 @@
 export class AppConstants {
   static readonly BUNDLE_NAME: string = 'cn.nwpu.aoxiangassistant';
   static readonly DATABASE_NAME: string = 'aoxiang.db';
-  static readonly DATABASE_VERSION: number = 1;
+  static readonly DATABASE_VERSION: number = 3;
   static readonly PREFERENCES_NAME: string = 'aoxiang.settings';
   static readonly CREDENTIAL_ALIAS: string = 'aoxiang.credentials.v1';
 
@@ -18,10 +18,24 @@ export class AppConstants {
   static readonly MAX_SEMESTER_CONCURRENCY: number = 4;
   static readonly MIN_BACKGROUND_INTERVAL_HOURS: number = 2;
   static readonly DEFAULT_THEME_COLOR: string = '#0A59F7';
+  static readonly COLLECTOR_PROTOCOL_VERSION: number = 2;
+  static readonly COLLECTOR_POLL_INTERVAL_MS: number = 1000;
+  static readonly COLLECTOR_MAX_ATTEMPTS: number = 180;
+  static readonly CREDENTIAL_REDIRECT_GRACE_MS: number = 20000;
+  static readonly NAVIGATION_CLICK_COOLDOWN_MS: number = 2500;
+  static readonly NAVIGATION_PAGE_COOLDOWN_MS: number = 1500;
+  static readonly BACKUP_SCHEMA_VERSION: number = 3;
+  static readonly CAMPUS_TABLE_PREFIX: string = 'campus:';
+  static readonly DEFAULT_SCHEME_PREFIX: string = 'scheme:';
 
   static isAllowedCampusUrl(url: string): boolean {
-    return url.startsWith('https://' + AppConstants.AUTH_HOST + '/') ||
-      url.startsWith('https://' + AppConstants.EDUCATION_HOST + '/') ||
-      url.startsWith('https://' + AppConstants.CARD_HOST + '/');
+    return AppConstants.matchesOrigin(url, AppConstants.AUTH_HOST) ||
+      AppConstants.matchesOrigin(url, AppConstants.EDUCATION_HOST) ||
+      AppConstants.matchesOrigin(url, AppConstants.CARD_HOST);
+  }
+
+  private static matchesOrigin(url: string, host: string): boolean {
+    const origin = 'https://' + host;
+    return url === origin || url.startsWith(origin + '/');
   }
 }

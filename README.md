@@ -5,11 +5,13 @@
 
 ## 能力
 
-- ArkUI 五入口响应式 UI；840vp 左侧导航，600vp 起宽屏详情区。
+- ArkUI/HDS 四入口响应式 UI；课表管理归入课表二级页；840vp 以下使用沉浸式悬浮底部 `HdsTabs`，840vp 起切换左侧标签栏、双栏与多栏。
 - 加密 RDB、Preferences、HUKS AES-256-GCM 和原子数据替换。
-- ArkWeb 校方域名白名单、隐私窗口、SSL 拒绝、同源采集与 ArkTS 解析。
-- 三类 WorkScheduler 任务、五类通知、五类静态卡片、深链和 FilePicker JSON 导入导出。
+- ArkWeb 校方域名白名单、隐私窗口、SSL 拒绝，以及“结构化接口优先、页面/Vue 回退”的采集协议 v2。
+- 三类 WorkScheduler 任务、差异通知、五类动态数据卡片、参数校验深链和 FilePicker JSON 导入导出。
 - 重修取最高、GPA 学生画像、加权成绩、空课表、线上课过滤、友谊校区作息与电费结算规则。
+- RDB v3 多课表与独立作息方案；校方表只读、自定义表隔离编辑，支持节次/时钟混排和任意重叠分栏。
+- 当前课表 ICS 实际课次导出，以及只含未来七日课程和概览指标的脱敏服务卡片快照。
 
 ## 构建
 
@@ -27,5 +29,6 @@
 
 Windows 与 macOS 应各自维护本机签名配置，不要提交生成后的签名字段或绝对路径。
 
-至少真机验证 API 23 手机、平板和二合一。后台任务由系统择机调度，不保证精确时刻。
-参见 [NOTICE.md](NOTICE.md)、[PRIVACY.md](PRIVACY.md) 与 [接口适配说明](docs/API_ADAPTATION.md)。
+至少真机验证 API 23 手机和平板；二合一按计划使用 Previewer/模拟器验收。后台任务由系统择机调度，不保证精确时刻。
+参见 [NOTICE.md](NOTICE.md)、[PRIVACY.md](PRIVACY.md)、[拾光课程表复用记录](docs/SHIGUANGSCHEDULE_REUSE_ASSESSMENT.md)
+与 [接口适配说明](docs/API_ADAPTATION.md)。

@@ -2,7 +2,20 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#FFFFFF"
-    }
+      "value": "#F6F7FB"
+    },
+    { "name": "app_background", "value": "#F6F7FB" },
+    { "name": "app_surface", "value": "#FFFFFF" },
+    { "name": "app_surface_secondary", "value": "#EEF3FF" },
+    { "name": "app_primary", "value": "#0A59F7" },
+    { "name": "app_on_primary", "value": "#FFFFFF" },
+    { "name": "app_text_primary", "value": "#172033" },
+    { "name": "app_text_secondary", "value": "#5E687A" },
+    { "name": "app_divider", "value": "#DDE2EA" },
+    { "name": "app_success", "value": "#087F5B" },
+    { "name": "app_warning", "value": "#A35A00" },
+    { "name": "app_warning_surface", "value": "#FFF4E5" },
+    { "name": "app_danger", "value": "#B42318" },
+    { "name": "app_scrim", "value": "#99000000" }
   ]
 }

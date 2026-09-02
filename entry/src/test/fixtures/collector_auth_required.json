@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "sessionId": "fixture-session",
+  "mode": "grades",
+  "phase": "target_error",
+  "target": "grades",
+  "message": "HTTP 401",
+  "recoverable": false,
+  "authState": "interactive_required"
+}

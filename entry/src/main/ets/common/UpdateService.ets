@@ -19,11 +19,15 @@ export class UpdateService {
 
   static async checkManual(context: common.UIAbilityContext, preferences: AppPreferences): Promise<string> {
     await preferences.setNumber('last_update_check', Date.now());
-    const result = await updateManager.checkAppUpdate(context);
-    if (result.updateAvailable === updateManager.UpdateAvailableCode.LATER_VERSION_EXIST) {
-      await updateManager.showUpdateDialog(context);
-      return '已交由 AppGallery 处理更新';
+    try {
+      const result = await updateManager.checkAppUpdate(context);
+      if (result.updateAvailable === updateManager.UpdateAvailableCode.LATER_VERSION_EXIST) {
+        await updateManager.showUpdateDialog(context);
+        return '已交由 AppGallery 处理更新';
+      }
+      return '当前已是最新版本';
+    } catch (error) {
+      return 'AppGallery 更新服务暂不可用，不影响继续使用';
     }
-    return '当前已是最新版本';
   }
 }

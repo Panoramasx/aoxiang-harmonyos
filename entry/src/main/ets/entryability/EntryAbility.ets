@@ -2,11 +2,13 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { AppRuntime } from '../common/AppRuntime';
+import { WindowInfo } from '../common/WindowInfo';
 
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    AppStorage.setOrCreate('foregroundRevision', Date.now());
     this.applyDestination(want);
   }
 
@@ -15,6 +17,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
+    WindowInfo.initialize(windowStage);
     AppRuntime.initialize(this.context).then(() => {
       hilog.info(DOMAIN, 'Aoxiang', 'Runtime initialized');
     }).catch(() => {
@@ -45,7 +48,9 @@ export default class EntryAbility extends UIAbility {
   }
 
   onForeground(): void {
-    // Ability has brought to foreground
+    // Force every retained HdsTabs page to reload the latest committed RDB
+    // snapshot after WorkScheduler or a card update changed data in background.
+    AppStorage.setOrCreate('foregroundRevision', Date.now());
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onForeground');
   }
 
@@ -59,13 +64,13 @@ export default class EntryAbility extends UIAbility {
     if (want.parameters !== undefined && typeof want.parameters.destination === 'string') {
       destination = want.parameters.destination as string;
     }
-    const allowed: string[] = ['home', 'schedule', 'grades', 'manage', 'settings'];
+    const allowed: string[] = ['home', 'schedule', 'grades', 'manage', 'scheduleManager', 'settings'];
     AppStorage.setOrCreate('destination', allowed.includes(destination) ? destination : 'home');
-    if (want.parameters !== undefined && typeof want.parameters.semesterId === 'string') {
-      AppStorage.setOrCreate('semesterId', want.parameters.semesterId as string);
-    }
-    if (want.parameters !== undefined && typeof want.parameters.courseId === 'string') {
-      AppStorage.setOrCreate('courseId', want.parameters.courseId as string);
-    }
+    const semesterId = want.parameters !== undefined && typeof want.parameters.semesterId === 'string' ?
+      want.parameters.semesterId as string : '';
+    const courseId = want.parameters !== undefined && typeof want.parameters.courseId === 'string' ?
+      want.parameters.courseId as string : '';
+    AppStorage.setOrCreate('semesterId', semesterId);
+    AppStorage.setOrCreate('courseId', courseId);
   }
 }

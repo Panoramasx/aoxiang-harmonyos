@@ -1,0 +1,19 @@
+{
+  // Copy these fields into the root build-profile.json5 on the release machine only.
+  // Do not replace placeholders in this tracked template with real secrets.
+  "signingConfigs": [
+    {
+      "name": "release",
+      "type": "HarmonyOS",
+      "material": {
+        "certpath": "<LOCAL_PATH>/release.cer",
+        "storePassword": "<LOCAL_SECRET>",
+        "keyAlias": "<LOCAL_ALIAS>",
+        "keyPassword": "<LOCAL_SECRET>",
+        "profile": "<LOCAL_PATH>/release.p7b",
+        "signAlg": "SHA256withECDSA",
+        "storeFile": "<LOCAL_PATH>/release.p12"
+      }
+    }
+  ]
+}

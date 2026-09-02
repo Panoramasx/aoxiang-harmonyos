@@ -2,6 +2,7 @@ import WorkSchedulerExtensionAbility from '@ohos.WorkSchedulerExtensionAbility';
 import { workScheduler } from '@kit.BackgroundTasksKit';
 import { AppRuntime } from '../common/AppRuntime';
 import { SyncMode, SyncTarget } from '../domain/Models';
+import { CardUpdateService } from '../widgets/CardUpdateService';
 
 export default class CampusSyncWorkAbility extends WorkSchedulerExtensionAbility {
   onWorkStart(work: workScheduler.WorkInfo): void {
@@ -9,6 +10,7 @@ export default class CampusSyncWorkAbility extends WorkSchedulerExtensionAbility
       const rawTarget = work.parameters?.target as string ?? SyncTarget.ALL;
       const target = this.parseTarget(rawTarget);
       await runtime.syncService.sync(target, SyncMode.BACKGROUND);
+      await CardUpdateService.updateAll(this.context);
     });
   }
 

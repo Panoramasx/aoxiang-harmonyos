@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "sessionId": "fixture-session",
+  "mode": "schedule",
+  "phase": "target_error",
+  "target": "schedule",
+  "message": "HTTP 412",
+  "recoverable": false,
+  "authState": "risk_controlled"
+}

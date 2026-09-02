@@ -3,6 +3,7 @@
     "products": [
       {
         "name": "default",
+        "signingConfig": "release",
         "targetSdkVersion": "26.0.0",
         "compatibleSdkVersion": "6.1.0(23)",
         "runtimeOS": "HarmonyOS",
@@ -20,6 +21,47 @@
       },
       {
         "name": "release"
+      }
+    ],
+    "signingConfigs": [
+      {
+        "name": "debug",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/pano/Documents/aoxiangassistant/key/aoxiang_debug.cer",
+          "keyAlias": "ax",
+          "keyPassword": "000000184BECD2640BF6F22323696EC141E699EB3076EC2CFBF553CE7EA5E33D8B7B83D6363744C9",
+          "profile": "/Users/pano/Documents/aoxiangassistant/key/debugDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/pano/Documents/aoxiangassistant/key/aoxiang.p12",
+          "storePassword": "000000189A4CCCA6F2BE534070A7E30A3DDB27809C7A0234B2846F053A5F69B2D52F81185D1F5166"
+        }
+      },
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/pano/.ohos/config/default_aoxiang-harmonyos_F8m_3tm0F8FPiJ0yKzorDjJhwvKOid19kysTXHlHvMw=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B15508B53426EAAA3D5FAB36546101C70072AAC73EC1EEAB5076D89C1AC0716CABCC561EFABD16C",
+          "profile": "/Users/pano/.ohos/config/default_aoxiang-harmonyos_F8m_3tm0F8FPiJ0yKzorDjJhwvKOid19kysTXHlHvMw=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/pano/.ohos/config/default_aoxiang-harmonyos_F8m_3tm0F8FPiJ0yKzorDjJhwvKOid19kysTXHlHvMw=.p12",
+          "storePassword": "0000001BD5B4D24D6D74300154F89F0FD5C3F58587B88321763B0A9B143F7EB76499B7146DE563E10C441D"
+        }
+      },
+      {
+        "name": "release",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "/Users/pano/Documents/aoxiangassistant/key/aoxiang.p12",
+          "storePassword": "000000187DA5E66D7FBB30A82006E6EB5804B9B30DA7DF90068D451DDAF75909ADE4C6ABC219BA7B",
+          "keyAlias": "ax",
+          "keyPassword": "00000018ED5BC3209CDF62C2D86163794A92D45937DD3085A5CABD176A25D7894400F68DDCE77B5F",
+          "signAlg": "SHA256withECDSA",
+          "profile": "/Users/pano/Documents/aoxiangassistant/key/releaseRelease.p7b",
+          "certpath": "/Users/pano/Documents/aoxiangassistant/key/aoxiang_release.cer"
+        }
       }
     ]
   },

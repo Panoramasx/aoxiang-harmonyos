@@ -1,0 +1,14 @@
+{
+  "gradeResponses": [
+    {
+      "semesterId2studentGrades": {
+        "semester-demo": [
+          { "published": true, "course": { "nameZh": "示例课程", "credits": 3 }, "gp": 4, "gaGrade": "90" }
+        ]
+      }
+    }
+  ],
+  "gpaResponse": { "gpa": 3.75 },
+  "successfulSemesterIds": ["semester-demo"],
+  "failedSemesterIds": []
+}

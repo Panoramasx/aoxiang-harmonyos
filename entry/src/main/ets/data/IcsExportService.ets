@@ -14,11 +14,11 @@ export class IcsExportService {
     const safeName = snapshot.table.name.replace(/[\\/:*?"<>|]/g, '_');
     const uris = await pickerView.save({ newFileNames: [safeName + '.ics'] });
     if (uris.length === 0) throw new Error('未选择导出位置');
-    const file = fileIo.openSync(uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
+    const file: fileIo.File = await fileIo.open(uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
     try {
-      fileIo.writeSync(file.fd, content);
+      await fileIo.write(file.fd, content);
     } finally {
-      fileIo.closeSync(file);
+      await fileIo.close(file);
     }
     return uris[0];
   }
